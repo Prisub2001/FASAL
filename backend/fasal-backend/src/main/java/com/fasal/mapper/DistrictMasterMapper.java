@@ -1,7 +1,7 @@
 package com.fasal.mapper;
 
-import com.fasal.dto.DistrictMasterRequest;
-import com.fasal.dto.DistrictMasterResponse;
+import com.fasal.dto.request.DistrictMasterRequest;
+import com.fasal.dto.response.DistrictMasterResponse;
 import com.fasal.entity.DistrictMaster;
 
 public class DistrictMasterMapper {

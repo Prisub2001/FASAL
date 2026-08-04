@@ -22,7 +22,7 @@ public class DistrictMaster {
     private String stateCode;
     private String stateName;
     private String districtName;
-    private String latitude;
-    private String longitude;
+    private Double latitude;
+    private Double longitude;
     private String active;
 }

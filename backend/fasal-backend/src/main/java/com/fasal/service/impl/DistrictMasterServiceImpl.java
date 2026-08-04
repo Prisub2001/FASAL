@@ -1,7 +1,7 @@
 package com.fasal.service.impl;
 
-import com.fasal.dto.DistrictMasterRequest;
-import com.fasal.dto.DistrictMasterResponse;
+import com.fasal.dto.request.DistrictMasterRequest;
+import com.fasal.dto.response.DistrictMasterResponse;
 import com.fasal.entity.DistrictMaster;
 import com.fasal.mapper.DistrictMasterMapper;
 import com.fasal.repository.DistrictMasterRepositry;

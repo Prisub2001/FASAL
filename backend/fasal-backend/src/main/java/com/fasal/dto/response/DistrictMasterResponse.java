@@ -1,4 +1,4 @@
-package com.fasal.dto;
+package com.fasal.dto.response;
 
 import lombok.Builder;
 import lombok.Data;
@@ -10,6 +10,6 @@ public class DistrictMasterResponse {
     private String stateCode;
     private String stateName;
     private String districtName;
-    private String latitude;
-    private String longitude;
+    private Double latitude;
+    private Double longitude;
 }

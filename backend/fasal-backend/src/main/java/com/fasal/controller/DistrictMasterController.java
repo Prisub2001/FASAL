@@ -1,8 +1,8 @@
 package com.fasal.controller;
 
 import com.fasal.common.ApiResponse;
-import com.fasal.dto.DistrictMasterRequest;
-import com.fasal.dto.DistrictMasterResponse;
+import com.fasal.dto.request.DistrictMasterRequest;
+import com.fasal.dto.response.DistrictMasterResponse;
 import com.fasal.service.DistrictMasterService;
 import com.fasal.util.ResponseBuilder;
 import lombok.RequiredArgsConstructor;

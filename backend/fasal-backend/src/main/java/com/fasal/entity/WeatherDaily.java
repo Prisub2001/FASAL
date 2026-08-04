@@ -15,7 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Document(collection = "weather_daily")
 @CompoundIndex(
         name="district_date_idx",
-        def = "{'districtCode':1, 'date':1}",
+        def = "{'districtCode':1,'date':1}",
         unique = true
 )
 public class WeatherDaily {

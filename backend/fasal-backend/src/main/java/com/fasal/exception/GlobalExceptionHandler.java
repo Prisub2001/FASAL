@@ -25,12 +25,27 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleException(Exception ex){
+        ex.printStackTrace();
+
         ApiResponse<Object> response = new ApiResponse<>(
                 false,
-                "Something went wrong",
+                ex.getMessage(),
                 null,
                 LocalDateTime.now()
         );
         return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(DuplicateWeatherDataException.class)
+    public ResponseEntity<ApiResponse<Object>> handleDuplicateWeather(
+            DuplicateWeatherDataException ex
+    ) {
+        ApiResponse<Object> response = new ApiResponse<>(
+                false,
+                ex.getMessage(),
+                null,
+                LocalDateTime.now()
+        );
+        return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 }
