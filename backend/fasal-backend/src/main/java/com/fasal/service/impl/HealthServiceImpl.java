@@ -2,6 +2,7 @@ package com.fasal.service.impl;
 
 import com.fasal.common.ApiResponse;
 import com.fasal.service.HealthService;
+import com.fasal.util.ResponseBuilder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -11,11 +12,6 @@ public class HealthServiceImpl implements HealthService {
 
     @Override
     public ApiResponse<String> getHealthStatus(){
-        return new ApiResponse<>(
-                true,
-                "Application is running successfully",
-                "FASAL Backend",
-                LocalDateTime.now()
-        );
+        return ResponseBuilder.success("Application is running successfully", "FASAL Backend");
     }
 }
