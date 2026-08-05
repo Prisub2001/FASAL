@@ -5,6 +5,7 @@ import com.fasal.dto.nasa.NasaPowerResponseDTO;
 import com.fasal.dto.request.WeatherImportRequest;
 import com.fasal.entity.DistrictMaster;
 import com.fasal.entity.WeatherDaily;
+import com.fasal.exception.DuplicateWeatherDataException;
 import com.fasal.repository.DistrictMasterRepositry;
 import com.fasal.repository.WeatherDailyRepository;
 import com.fasal.service.WeatherImportService;
@@ -49,15 +50,34 @@ public class WeatherImportServiceImpl implements WeatherImportService {
         repository.saveAll(weatherList);
     }
 
+    int imported = 0;
+    int skipped = 0;
+    int failed = 0;
     @Override
     public void importAllWeather(WeatherImportRequest request) throws Exception{
         List<DistrictMaster> districts = districtRepository.findAll();
 
         for(DistrictMaster district : districts){
-            importWeather(
-                    district.getDistrictCode(),
-                    request
-            );
+            try{
+                importWeather(
+                        district.getDistrictCode(),
+                        request
+                );
+                imported++;
+                System.out.println("Imported : " + district.getDistrictCode());
+            } catch (DuplicateWeatherDataException ex){
+                skipped++;
+                System.out.println("Skipped : " + district.getDistrictCode());
+            } catch (Exception ex){
+                failed++;
+                System.out.println("Failed : " + district.getDistrictCode());
+            }
         }
+        System.out.println("--------------------------------");
+        System.out.println("Import Completed");
+        System.out.println("Imported : " + imported);
+        System.out.println("Skipped  : " + skipped);
+        System.out.println("Failed   : " + failed);
+        System.out.println("--------------------------------");
     }
 }

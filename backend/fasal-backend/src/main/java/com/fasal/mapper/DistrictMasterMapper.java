@@ -13,7 +13,7 @@ public class DistrictMasterMapper {
 
         return DistrictMaster.builder()
                 .districtCode(request.getDistrictCode())
-                .stateCode(request.getStateCode())
+//                .stateCode(request.getStateCode())
                 .stateName(request.getStateName())
                 .districtName(request.getDistrictName())
                 .latitude(request.getLatitude())
@@ -26,7 +26,7 @@ public class DistrictMasterMapper {
     public static DistrictMasterResponse toResponse(DistrictMaster district){
         return DistrictMasterResponse.builder()
                 .districtCode(district.getDistrictCode())
-                .stateCode(district.getStateCode())
+//                .stateCode(district.getStateCode())
                 .stateName(district.getStateName())
                 .districtName(district.getDistrictName())
                 .latitude(district.getLatitude())

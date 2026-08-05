@@ -19,7 +19,7 @@ public class DistrictMaster {
 
     @Indexed(unique = true)
     private String districtCode;
-    private String stateCode;
+//    private String stateCode;
     private String stateName;
     private String districtName;
     private Double latitude;
